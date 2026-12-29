@@ -1,0 +1,117 @@
+{
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "peakMiB": 197.57421875,
+  "results": {
+    "nist": {
+      "units": 20,
+      "rows": 6,
+      "count": "4",
+      "work": {
+        "states": 19,
+        "edges": 18,
+        "probes": 18,
+        "pruned": 0
+      },
+      "enumerationPairs": 234,
+      "medianMs": {
+        "solve": 0.287,
+        "enumerate": 0.051
+      },
+      "ms": {
+        "solve": [
+          0.381,
+          0.874,
+          0.305,
+          0.159,
+          0.287,
+          0.131,
+          0.129
+        ],
+        "enumerate": [
+          0.083,
+          0.048,
+          0.051,
+          0.047,
+          0.047,
+          0.186,
+          0.052
+        ]
+      }
+    },
+    "stress": {
+      "units": 90,
+      "rows": 20,
+      "count": "1127",
+      "work": {
+        "states": 7166,
+        "edges": 7175,
+        "probes": 7175,
+        "pruned": 5391
+      },
+      "enumerationPairs": 9290994,
+      "medianMs": {
+        "solve": 21.879,
+        "enumerate": 2635.699
+      },
+      "ms": {
+        "solve": [
+          32.659,
+          16.466,
+          29.438,
+          18.453,
+          16.395,
+          22.573,
+          21.879
+        ],
+        "enumerate": [
+          2510.988,
+          2635.699,
+          2605.431,
+          2801.451,
+          2579.207,
+          2691.622,
+          2758.325
+        ]
+      }
+    },
+    "merges": {
+      "units": 80,
+      "rows": 5,
+      "count": "93180",
+      "work": {
+        "states": 4705,
+        "edges": 30306,
+        "probes": 42873,
+        "pruned": 0
+      },
+      "enumerationPairs": 895419,
+      "medianMs": {
+        "solve": 111.828,
+        "enumerate": 175.164
+      },
+      "ms": {
+        "solve": [
+          111.828,
+          203.557,
+          73.01,
+          153.198,
+          173.831,
+          55.594,
+          64.708
+        ],
+        "enumerate": [
+          150.725,
+          137.366,
+          175.587,
+          175.164,
+          166.799,
+          216.419,
+          409.779
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "input": {
+    "units": 20,
+    "horizon": 200,
+    "rows": [
+      {
+        "time": 10,
+        "percent": "95",
+        "risk": null,
+        "fail": 1
+      },
+      {
+        "time": 32,
+        "percent": "90",
+        "risk": null,
+        "fail": 1
+      },
+      {
+        "time": 56,
+        "percent": "85",
+        "risk": null,
+        "fail": 1
+      },
+      {
+        "time": 98,
+        "percent": "79",
+        "risk": null,
+        "fail": 1
+      },
+      {
+        "time": 122,
+        "percent": "74",
+        "risk": null,
+        "fail": 1
+      },
+      {
+        "time": 181,
+        "percent": "67",
+        "risk": null,
+        "fail": 1
+      }
+    ]
+  },
+  "count": "4",
+  "failedAt": null,
+  "steps": [
+    {
+      "risks": [
+        {
+          "value": 20,
+          "count": "4"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "4"
+        }
+      ],
+      "minS": "19/20",
+      "maxS": "19/20",
+      "worst": "4"
+    },
+    {
+      "risks": [
+        {
+          "value": 19,
+          "count": "4"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "4"
+        }
+      ],
+      "minS": "9/10",
+      "maxS": "9/10",
+      "worst": "4"
+    },
+    {
+      "risks": [
+        {
+          "value": 17,
+          "count": "3"
+        },
+        {
+          "value": 18,
+          "count": "1"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "4"
+        }
+      ],
+      "minS": "72/85",
+      "maxS": "17/20",
+      "worst": "3"
+    },
+    {
+      "risks": [
+        {
+          "value": 15,
+          "count": "1"
+        },
+        {
+          "value": 16,
+          "count": "3"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "4"
+        }
+      ],
+      "minS": "119/150",
+      "maxS": "27/34",
+      "worst": "3"
+    },
+    {
+      "risks": [
+        {
+          "value": 14,
+          "count": "2"
+        },
+        {
+          "value": 15,
+          "count": "2"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "4"
+        }
+      ],
+      "minS": "221/300",
+      "maxS": "63/85",
+      "worst": "2"
+    },
+    {
+      "risks": [
+        {
+          "value": 10,
+          "count": "1"
+        },
+        {
+          "value": 11,
+          "count": "3"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "4"
+        }
+      ],
+      "minS": "567/850",
+      "maxS": "126/187",
+      "worst": "3"
+    }
+  ],
+  "low": {
+    "area": "4277247/26180",
+    "events": [
+      {
+        "risk": 20,
+        "fail": 1,
+        "removed": 0,
+        "s": "19/20"
+      },
+      {
+        "risk": 19,
+        "fail": 1,
+        "removed": 0,
+        "s": "9/10"
+      },
+      {
+        "risk": 17,
+        "fail": 1,
+        "removed": 1,
+        "s": "72/85"
+      },
+      {
+        "risk": 16,
+        "fail": 1,
+        "removed": 0,
+        "s": "27/34"
+      },
+      {
+        "risk": 14,
+        "fail": 1,
+        "removed": 1,
+        "s": "351/476"
+      },
+      {
+        "risk": 11,
+        "fail": 1,
+        "removed": 2,
+        "s": "1755/2618"
+      }
+    ]
+  },
+  "high": {
+    "area": "306057/1870",
+    "events": [
+      {
+        "risk": 20,
+        "fail": 1,
+        "removed": 0,
+        "s": "19/20"
+      },
+      {
+        "risk": 19,
+        "fail": 1,
+        "removed": 0,
+        "s": "9/10"
+      },
+      {
+        "risk": 17,
+        "fail": 1,
+        "removed": 1,
+        "s": "72/85"
+      },
+      {
+        "risk": 16,
+        "fail": 1,
+        "removed": 0,
+        "s": "27/34"
+      },
+      {
+        "risk": 15,
+        "fail": 1,
+        "removed": 0,
+        "s": "63/85"
+      },
+      {
+        "risk": 11,
+        "fail": 1,
+        "removed": 3,
+        "s": "126/187"
+      }
+    ]
+  },
+  "best": 4,
+  "first": 2,
+  "greedy": null,
+  "work": {
+    "states": 19,
+    "edges": 18,
+    "probes": 18,
+    "pruned": 0
+  }
+}

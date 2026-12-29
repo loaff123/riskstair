@@ -1,0 +1,42 @@
+{
+  "units": 20,
+  "horizon": 200,
+  "rows": [
+    {
+      "time": 10,
+      "percent": "95",
+      "risk": null,
+      "fail": 1
+    },
+    {
+      "time": 32,
+      "percent": "90",
+      "risk": null,
+      "fail": 1
+    },
+    {
+      "time": 56,
+      "percent": "85",
+      "risk": null,
+      "fail": 1
+    },
+    {
+      "time": 98,
+      "percent": "79",
+      "risk": null,
+      "fail": 1
+    },
+    {
+      "time": 122,
+      "percent": "74",
+      "risk": null,
+      "fail": 1
+    },
+    {
+      "time": 181,
+      "percent": "67",
+      "risk": null,
+      "fail": 1
+    }
+  ]
+}

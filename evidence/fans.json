@@ -1,0 +1,45 @@
+{
+  "hidden": {
+    "histories": 308,
+    "observedArea": "352611555797/37081590",
+    "low": "3560836250649/374646272",
+    "high": "54704201268037/5751908316",
+    "first": {
+      "time": 450,
+      "worst": "214",
+      "afterActual": 214
+    },
+    "best": {
+      "time": 1600,
+      "worst": "94",
+      "afterActual": 94
+    },
+    "greedy": true
+  },
+  "failures": {
+    "histories": 154,
+    "observedArea": "352611555797/37081590",
+    "low": "3560836250649/374646272",
+    "high": "54704201268037/5751908316",
+    "first": {
+      "time": 450,
+      "worst": "107",
+      "afterActual": 107
+    },
+    "best": {
+      "time": 1600,
+      "worst": "47",
+      "afterActual": 47
+    },
+    "greedy": true
+  },
+  "observed": {
+    "histories": 1,
+    "observedArea": "352611555797/37081590",
+    "low": "352611555797/37081590",
+    "high": "352611555797/37081590",
+    "first": null,
+    "best": null,
+    "greedy": true
+  }
+}

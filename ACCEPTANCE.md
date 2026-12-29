@@ -1,0 +1,7 @@
+# RiskStair gates
+Frozen before implementation. Reject unsupported inputs. Never report partial searches as bounds.
+
+- Round the NIST 8.2.1.5 reliability steps to whole percentages, withhold risks and recover all compatible aggregate histories. Verify inclusion of the published sequence and its exact restricted mean. Demonstrate ambiguity, both attainable area endpoints and recomputation after one lookup. Evaluate the maximum remaining histories of the best risk lookup against the first ambiguous row, including ties and failures of greedy reconstruction.
+- Include unknown tied failure counts, exact percentage half-up boundaries, impossible tables and truncation at zero. Check all counts, ranges, area, witnesses and minimax recommendations against independent exhaustive rational enumeration on at least 250 seeded small cases. Include intentional damage that must fail verification.
+- Measure both enumeration and the solver on common inputs. Stress at least 80 starting units and 20 rows on ordinary Linux CPU. Require median below 1 s and process peak RSS under 256 MiB for the documented stress case. Check explicit work limits.
+- English and Simplified Chinese interactive subpath, desktop and mobile views, keyboard, controls to apply or clear observations, downloads, clean console, automated accessibility checks, offline CLI. Independent review, clear scope, report, licensing and clean package replay. Deployment tracked separately.

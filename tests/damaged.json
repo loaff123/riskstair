@@ -1,0 +1,182 @@
+{
+  "input": {
+    "units": 10,
+    "horizon": 40,
+    "rows": [
+      {
+        "time": 10,
+        "percent": "80",
+        "risk": null,
+        "fail": null
+      },
+      {
+        "time": 20,
+        "percent": "60",
+        "risk": null,
+        "fail": null
+      },
+      {
+        "time": 30,
+        "percent": "40",
+        "risk": null,
+        "fail": null
+      }
+    ]
+  },
+  "count": "4",
+  "failedAt": null,
+  "steps": [
+    {
+      "risks": [
+        {
+          "value": 5,
+          "count": "1"
+        },
+        {
+          "value": 10,
+          "count": "3"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "1"
+        },
+        {
+          "value": 2,
+          "count": "3"
+        }
+      ],
+      "minS": "4/5",
+      "maxS": "4/5",
+      "worst": "3"
+    },
+    {
+      "risks": [
+        {
+          "value": 4,
+          "count": "2"
+        },
+        {
+          "value": 8,
+          "count": "2"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "2"
+        },
+        {
+          "value": 2,
+          "count": "2"
+        }
+      ],
+      "minS": "3/5",
+      "maxS": "3/5",
+      "worst": "2"
+    },
+    {
+      "risks": [
+        {
+          "value": 3,
+          "count": "3"
+        },
+        {
+          "value": 6,
+          "count": "1"
+        }
+      ],
+      "fails": [
+        {
+          "value": 1,
+          "count": "3"
+        },
+        {
+          "value": 2,
+          "count": "1"
+        }
+      ],
+      "minS": "2/5",
+      "maxS": "2/5",
+      "worst": "3"
+    }
+  ],
+  "low": {
+    "area": "28",
+    "events": [
+      {
+        "risk": 5,
+        "fail": 1,
+        "removed": 5,
+        "s": "4/5"
+      },
+      {
+        "risk": 4,
+        "fail": 1,
+        "removed": 1,
+        "s": "3/5"
+      },
+      {
+        "risk": 3,
+        "fail": 1,
+        "removed": 0,
+        "s": "2/5"
+      }
+    ]
+  },
+  "high": {
+    "area": "28",
+    "events": [
+      {
+        "risk": 5,
+        "fail": 1,
+        "removed": 5,
+        "s": "4/5"
+      },
+      {
+        "risk": 4,
+        "fail": 1,
+        "removed": 0,
+        "s": "3/5"
+      },
+      {
+        "risk": 3,
+        "fail": 1,
+        "removed": 0,
+        "s": "2/5"
+      }
+    ]
+  },
+  "best": 1,
+  "first": 0,
+  "greedy": {
+    "area": "28",
+    "events": [
+      {
+        "risk": 10,
+        "fail": 2,
+        "removed": 0,
+        "s": "4/5"
+      },
+      {
+        "risk": 8,
+        "fail": 2,
+        "removed": 0,
+        "s": "3/5"
+      },
+      {
+        "risk": 6,
+        "fail": 2,
+        "removed": 0,
+        "s": "2/5"
+      }
+    ]
+  },
+  "work": {
+    "states": 7,
+    "edges": 8,
+    "probes": 17,
+    "pruned": 0
+  }
+}
