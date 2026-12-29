@@ -1,5 +1,7 @@
 # RiskStair
 
+[Open RiskStair · 在线体验](https://loaff123.github.io/riskstair/)
+
 A table of 70 diesel engine fans has ten failure times. Round the Kaplan–Meier percentages to one decimal place and hide the counts. **308 aggregate histories** still fit. If you can retrieve just one count from the log, look at hour 1,600. Every possible answer leaves 94 histories or fewer. The earliest uncertain row can leave 214.
 
 RiskStair checks the whole table, gives two complete histories attaining the smallest and largest restricted mean survival times (RMST), and shows how much each possible observation would resolve. A locally close match can leave no way to fit later rows.
