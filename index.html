@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiskStair · Reliability reconstruction</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%232f50cf' width='32' height='32' rx='7'/%3E%3Cpath d='M5 8h8v8h7v8h7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="RiskStair">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#3052cc"/><path d="M5 8h8v8h7v8h7" stroke="white" stroke-width="3" fill="none"/></svg>RiskStair</div>
+    <a href="#method" data-zh="计算方法">Method</a>
+    <button id="lang" lang="zh-Hans">中文</button>
+    <button id="download"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-zh="下载报告">Download report</span></button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1 data-zh="可靠性重建">Reliability reconstruction</h1>
+      <p data-zh="哪些失效和退出记录符合取整后的 Kaplan–Meier 曲线？">Which failure and withdrawal histories fit a rounded Kaplan–Meier curve?</p>
+    </div>
+    <div class="source">
+      <label for="example" data-zh="数据集">Dataset</label>
+      <select id="example">
+        <option value="nist" data-zh="NIST · 20 台设备">NIST · 20 units</option>
+        <option value="fans" data-zh="实测 · 70 台风扇">Field data · 70 fans</option>
+        <option value="tied" data-zh="模拟 · 同时失效">Synthetic · Ties</option>
+        <option value="broken" data-zh="模拟 · 矛盾数据">Synthetic · Conflict</option>
+        <option value="custom" disabled data-zh="自定义数据">Custom data</option>
+      </select>
+    </div>
+  </div>
+  <details id="editor">
+    <summary><span id="info"></span><span class="edit" data-zh="编辑 JSON">Edit JSON</span></summary>
+    <div class="panel">
+      <label for="json" data-zh="输入数据">Input data</label>
+      <p data-zh="初始设备数为 1–120，截止时间为 1–1,000,000 整小时。输入 1–40 行事件，时间为严格递增的正整数且不超过截止时间。百分数使用字符串，可保留 0–3 位小数。在险设备数（risk）和失效数（fail）为正整数，未知时填 null。">Use 1–120 units and a horizon of 1–1,000,000 whole hours. Supply 1–40 events at strictly increasing positive integer hours through the horizon. Enter percentages as strings with 0–3 decimal places. Use positive integers for risk and failure counts or null for unknowns.</p>
+      <textarea id="json" spellcheck="false" rows="10" aria-describedby="error"></textarea>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button id="run" class="primary" data-zh="重新计算">Recalculate</button>
+        <button id="discard" data-zh="放弃修改">Discard edits</button>
+      </div>
+    </div>
+  </details>
+  <p id="dirty" hidden data-zh="输入已修改。下方为上次计算的结果。请重新计算或放弃修改。">Input changed. Results still reflect the previous calculation. Recalculate or discard edits to continue.</p>
+  <div id="status" role="status" class="sr"></div>
+  <div class="workspace">
+    <section class="plot">
+      <div class="row">
+        <h2 data-zh="可靠性曲线">Reliability curves</h2>
+        <div class="segmented">
+          <button id="curve" aria-pressed="true" data-zh="曲线">Curve</button>
+          <button id="zoom" aria-pressed="false" data-zh="放大差异">Magnify gaps</button>
+        </div>
+      </div>
+      <div id="feasible">
+        <div class="legend">
+          <span class="print" data-zh="已公布值">Reported</span>
+          <span class="lo" data-zh="最小面积">Min area</span>
+          <span class="hi" data-zh="最大面积">Max area</span>
+        </div>
+        <div id="chart"></div>
+        <div class="inspect">
+          <label for="step" data-zh="查看事件">Inspect event</label>
+          <input type="range" id="step" min="1" value="1">
+          <output for="step" id="selected"></output>
+        </div>
+        <p id="reading"></p>
+        <details id="distribution">
+          <summary><span class="edit" data-zh="查看该时刻所有可能值">All possibilities at this event</span></summary>
+          <p id="span"></p>
+          <p data-zh="每条横线表示该数值对应的完整记录数。两组分别统计，不能任意组合。">Each bar counts full histories. The two distributions are separate. Some combinations may be impossible.</p>
+          <div class="histograms">
+            <div><h3 data-zh="在险数">At risk</h3><ul id="risks"></ul></div>
+            <div><h3 data-zh="失效数">Failures</h3><ul id="fails"></ul></div>
+          </div>
+        </details>
+      </div>
+      <p id="conflict"></p>
+    </section>
+    <div class="sidebar">
+      <section class="results">
+        <div class="total"><h2 data-zh="可行记录数">Compatible histories</h2><strong id="count"></strong></div>
+        <div id="bounds">
+          <div id="metric"></div>
+          <div id="hours"></div>
+        </div>
+      </section>
+      <section id="advice">
+        <h2 data-zh="下一次查档">Next log lookup</h2>
+        <p id="reason"></p>
+        <p id="notice" role="alert"></p>
+        <div id="options">
+          <div class="fields">
+            <div><label for="lookup" data-zh="事件时间">Event time</label><select id="lookup"></select></div>
+            <div><label for="risk" data-zh="在险设备数">Units at risk</label><select id="risk"></select></div>
+          </div>
+          <p id="prediction"></p>
+          <div class="actions">
+            <button id="apply" class="primary" data-zh="应用观测值">Apply count</button>
+            <button id="undo" data-zh="撤销">Undo</button>
+            <button id="reset" data-zh="重置">Reset</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="records">
+    <div class="row">
+      <h2 data-zh="达到两个面积端点的记录">Endpoint histories</h2>
+      <button id="reveal" data-zh="填入原始计数">Use original counts</button>
+    </div>
+    <p id="source"></p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="caption">
+      <table id="witness">
+        <caption id="caption" class="sr" data-zh="各事件的输入值及达到面积端点的记录">Inputs and area endpoints by event</caption>
+        <thead>
+          <tr>
+            <th colspan="3" scope="colgroup" data-zh="输入值">Input</th>
+            <th colspan="4" scope="colgroup" class="lo" data-zh="最小面积">Minimum area</th>
+            <th colspan="4" scope="colgroup" class="hi" data-zh="最大面积">Maximum area</th>
+          </tr>
+          <tr id="headings"></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="fractions">
+      <span class="lo"><span data-zh="最小面积（小时）">Min area (h)</span> <code id="low"></code></span>
+      <span class="hi"><span data-zh="最大面积（小时）">Max area (h)</span> <code id="high"></code></span>
+    </div>
+    <p id="greedy"></p>
+  </section>
+  <section id="method">
+    <h2 data-zh="计算方法与假设">Method and assumptions</h2>
+    <p data-zh="每一行都代表真实的失效事件，即使显示的百分数不变。没有新增设备或未列出的失效。先扣除退出设备，得到在险设备数，再扣除同时失效的设备。最后一个事件后的退出不计入记录。表格的横线表示未知。">Every row marks failures, even if the displayed percentage stays the same. There are no entries or unlisted failures. Subtract withdrawals before counting units at risk, then subtract simultaneous failures. Withdrawals after the last event do not count. A dash in the input means unknown.</p>
+    <p data-zh="可靠性从 100% 开始，每次乘以（1 − 失效数 / 在险数）。各行按给定小数位独立四舍五入，末尾的零也表示精度。每组不同的在险数与失效数序列计一次，不区分设备身份。">Reliability starts at 100%. At each event multiply it by (1 − failures / units at risk). Round each percentage half up at its own precision. Trailing zeros matter. Count each distinct sequence of risk and failure counts once, regardless of unit identities.</p>
+    <p data-zh="限定平均生存时间（RMST）为从零到截止时间的阶梯曲线下面积。两个端点均可达到。它们表示取整数据所允许的范围，不能用作置信区间。图中为端点对应的完整记录，各个时点的极值可能由其他记录达到。准确的分数及所有在险数的计数分布见下载报告。">Restricted mean survival time (RMST) is the area under the step curve through the horizon. Both endpoints are attainable. The range describes rounding ambiguity and has no confidence level. The two histories may differ from pointwise extremes. Download the report for exact fractions and all count distributions.</p>
+    <p data-zh="建议查询能使最坏情况下剩余记录数最少的在险数，并列时选最早的事件。搜索上限为 60,000 个状态、150,000 条边、1,500,000 次在险数尝试。超限时不提供部分结果。">The recommended lookup minimises the largest number of histories left after one risk count is known, breaking ties by earliest time. Search stops without partial results at limits of 60,000 states, 150,000 edges or 1,500,000 risk probes.</p>
+  </section>
+</main>
+<footer>RiskStair <a href="./LICENSE" data-zh="MIT 许可证">MIT licence</a></footer>
+</body>
+</html>
